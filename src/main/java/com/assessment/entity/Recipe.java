@@ -26,7 +26,7 @@ public class Recipe implements Serializable {
     private String description;
 
     @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "data", columnDefinition = "jsonb")
+    @Column(name = "nutrients", columnDefinition = "jsonb")
     private Nutrients nutrients;
 
     private String serves;
