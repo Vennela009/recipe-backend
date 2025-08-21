@@ -12,7 +12,6 @@ import org.springframework.context.annotation.Configuration;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 @Configuration
 public class DataLoader {
@@ -27,29 +26,29 @@ public class DataLoader {
             List<Recipe> recipes = new ArrayList<>();
 
             for (JsonNode node : root) {
-                Recipe r = new Recipe();
+                Recipe recipe = new Recipe();
 
-                r.setCuisine(node.path("cuisine").asText(null));
-                r.setTitle(node.path("title").asText(null));
-                r.setRating(parseFloat(node.path("rating").asText()));
-                r.setPrepTime(parseInt(node.path("prep_time").asText()));
-                r.setCookTime(parseInt(node.path("cook_time").asText()));
-                r.setTotalTime(parseInt(node.path("total_time").asText()));
-                r.setDescription(node.path("description").asText(null));
+                recipe.setCuisine(node.path("cuisine").asText(null));
+                recipe.setTitle(node.path("title").asText(null));
+                recipe.setRating(parseFloat(node.path("rating").asText()));
+                recipe.setPrepTime(parseInt(node.path("prep_time").asText()));
+                recipe.setCookTime(parseInt(node.path("cook_time").asText()));
+                recipe.setTotalTime(parseInt(node.path("total_time").asText()));
+                recipe.setDescription(node.path("description").asText(null));
 
                 if (node.has("nutrients")) {
                     System.out.printf(node.asText());
                     Nutrients nutrients = mapper.convertValue(node.get("nutrients"), Nutrients.class);
-                    r.setNutrients(nutrients);
+                    recipe.setNutrients(nutrients);
                 }
 
-                r.setServes(node.path("serves").asText(null));
+                recipe.setServes(node.path("serves").asText(null));
 
-                recipes.add(r);
+                recipes.add(recipe);
             }
 
             recipeRepository.saveAll(recipes);
-            System.out.println("✅ Loaded " + recipes.size() + " recipes into DB");
+            System.out.println("Loaded " + recipes.size() + " recipes into DB");
         };
     }
 
